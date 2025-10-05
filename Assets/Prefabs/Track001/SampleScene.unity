@@ -119,6 +119,11 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!4 &67693722 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4ddb9b8601d989844a98450cb9ba6574, type: 3}
+  m_PrefabInstance: {fileID: 1084898540}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &87428405
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -206,7 +211,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3bf351e7ccffbbd48804665fb92b306a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -14.261
+      value: -14.32
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3bf351e7ccffbbd48804665fb92b306a, type: 3}
       propertyPath: m_LocalPosition.y
@@ -255,7 +260,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: -6258181035773486596, guid: 3bf351e7ccffbbd48804665fb92b306a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1596805917}
   m_SourcePrefab: {fileID: 100100000, guid: 3bf351e7ccffbbd48804665fb92b306a, type: 3}
 --- !u!4 &95159427 stripped
 Transform:
@@ -2506,6 +2514,7 @@ GameObject:
   - component: {fileID: 963194228}
   - component: {fileID: 963194227}
   - component: {fileID: 963194226}
+  - component: {fileID: 963194229}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -2587,6 +2596,35 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 183.047, z: 0}
+--- !u!114 &963194229
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 963194225}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf7363b539640674f9cf6e5f5b6b5de6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CarCameraRig
+  player: {fileID: 67693722}
+  cockpitAnchor: {fileID: 1631391486}
+  chaseAnchor: {fileID: 1257454559}
+  posLerp: 10
+  rotLerp: 12
+  cam: {fileID: 963194227}
+  cockpitFOV: 60
+  chaseFOV: 70
+  speedBasedFOV: 1
+  fovSpeedScale: 0.25
+  fovMaxExtra: 10
+  avoidClip: 1
+  sphereRadius: 0.3
+  clipBuffer: 0.2
+  occlusionMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1001 &965556869
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3063,13 +3101,184 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 4ddb9b8601d989844a98450cb9ba6574, type: 3}
       propertyPath: m_Name
-      value: raceCarRed
+      value: PlayerCar
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 4ddb9b8601d989844a98450cb9ba6574, type: 3}
+      propertyPath: m_TagString
+      value: Player
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4ddb9b8601d989844a98450cb9ba6574, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1631391486}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4ddb9b8601d989844a98450cb9ba6574, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1257454559}
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4ddb9b8601d989844a98450cb9ba6574, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1084898543}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4ddb9b8601d989844a98450cb9ba6574, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1084898542}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4ddb9b8601d989844a98450cb9ba6574, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1084898544}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4ddb9b8601d989844a98450cb9ba6574, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1084898545}
   m_SourcePrefab: {fileID: 100100000, guid: 4ddb9b8601d989844a98450cb9ba6574, type: 3}
+--- !u!1 &1084898541 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 4ddb9b8601d989844a98450cb9ba6574, type: 3}
+  m_PrefabInstance: {fileID: 1084898540}
+  m_PrefabAsset: {fileID: 0}
+--- !u!54 &1084898542
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1084898541}
+  serializedVersion: 5
+  m_Mass: 1000
+  m_LinearDamping: 0.05
+  m_AngularDamping: 0.3
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 1
+  m_Constraints: 80
+  m_CollisionDetection: 3
+--- !u!65 &1084898543
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1084898541}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.8, y: 0.8, z: 1.2}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1084898544
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1084898541}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e55c1b056757f234590e0e0346193867, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CarControllerSemiRealistic
+  move: {x: 0, y: 0}
+  accelForward: 20
+  decelBrake: 12
+  accelReverse: 20
+  steerAngleLow: 35
+  steerAngleHigh: 12
+  highSpeedForSteer: 70
+  lowSpeedBoostMax: 1.25
+  yawKp: 34
+  yawKd: 6
+  yawMaxAccel: 40
+  yawDampingFloor: 0.5
+  muGrip: 0
+  lateralFriction: 0
+  brakeRotationBoost: 0
+  throttleStability: 0.2
+  dragK: 0
+  rollingK: 0
+  downforceK: 0
+  maxSpeedMS: 38
+  cgToFrontAxle: 1.2
+  cgToRearAxle: 1.3
+--- !u!114 &1084898545
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1084898541}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInput
+  m_Actions: {fileID: -944628639613478452, guid: aa1b4ef6b19d92e4fa0006c5d43befe0, type: 3}
+  m_NotificationBehavior: 2
+  m_UIInputModule: {fileID: 0}
+  m_DeviceLostEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_DeviceRegainedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ControlsChangedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ActionEvents:
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1084898544}
+        m_TargetAssemblyTypeName: CarControllerSemiRealistic, Assembly-CSharp
+        m_MethodName: OnMove
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: c4ad671e-cae6-4c3f-b49b-dee9361a6b11
+    m_ActionName: 'Driving/Move[/Keyboard/upArrow,/Keyboard/downArrow,/Keyboard/leftArrow,/Keyboard/rightArrow]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 963194229}
+        m_TargetAssemblyTypeName: CarCameraRig, Assembly-CSharp
+        m_MethodName: OnViewToggle
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 3c20f71b-63d6-4f98-b52a-34334aecab1f
+    m_ActionName: 'Driving/ViewToggle[/Keyboard/c]'
+  m_NeverAutoSwitchControlSchemes: 0
+  m_DefaultControlScheme: 
+  m_DefaultActionMap: Driving
+  m_SplitScreenIndex: -1
+  m_Camera: {fileID: 0}
 --- !u!1 &1095393210
 GameObject:
   m_ObjectHideFlags: 0
@@ -3171,6 +3380,37 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c919841fcb2dae742be0852ce067b59f, type: 3}
+--- !u!1 &1257454558
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1257454559}
+  m_Layer: 0
+  m_Name: CamAnchor_Chase
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1257454559
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1257454558}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.98978806, z: -0.14254732, w: 0}
+  m_LocalPosition: {x: 0, y: 2, z: 2.88}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 67693722}
+  m_LocalEulerAnglesHint: {x: 16.391, y: 180, z: 0}
 --- !u!1001 &1262373988
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3906,6 +4146,32 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c919841fcb2dae742be0852ce067b59f, type: 3}
+--- !u!1 &1596805913 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -6258181035773486596, guid: 3bf351e7ccffbbd48804665fb92b306a, type: 3}
+  m_PrefabInstance: {fileID: 95159426}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &1596805917
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1596805913}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 0, z: 1}
+  m_Center: {x: 0.5, y: 0, z: 0.5}
 --- !u!1001 &1605079797
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3963,6 +4229,37 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a3b68d47f8cdb9149a74e49e5d2f4173, type: 3}
+--- !u!1 &1631391485
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1631391486}
+  m_Layer: 0
+  m_Name: CamAnchor_Cockpit
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1631391486
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1631391485}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
+  m_LocalPosition: {x: 0, y: 0.441, z: 0.29599994}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 67693722}
+  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
 --- !u!1001 &1645731518
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5725,6 +6022,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 38cbed5ab0d089f48b4bffa1cdf88392, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  spinSpeed: 120
+  bobAmplitude: 0.15
+  bobFrequency: 1.5
+  useLocalSpace: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
