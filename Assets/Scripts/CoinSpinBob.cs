@@ -6,7 +6,7 @@ public class CoinSpinBob : MonoBehaviour
     public float spinSpeed = 120f;     // degrees per second
 
     [Header("Bob")]
-    public float bobAmplitude = 0.15f; // meters up/down
+    public float bobAmplitude = 0.05f; // meters up/down
     public float bobFrequency = 1.5f;  // cycles per second
     public bool useLocalSpace = true;  // bob relative to parent
 

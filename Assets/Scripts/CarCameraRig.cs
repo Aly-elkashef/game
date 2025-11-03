@@ -6,7 +6,6 @@ public class CarCameraRig : MonoBehaviour
     [Header("Targets")]
     public Transform player;              // PlayerCar
     public Transform cockpitAnchor;       // PlayerCar/CamAnchor_Cockpit
-    public Transform chaseAnchor;         // PlayerCar/CamAnchor_Chase
 
     [Header("Smoothing")]
     public float posLerp = 10f;
@@ -31,14 +30,20 @@ public class CarCameraRig : MonoBehaviour
 
     Rigidbody playerRb;
     Transform currentAnchor;
+    Vector3 chaseStartPos;
+    Quaternion chaseStartRot;
 
     void Awake()
     {
         if (!cam) cam = GetComponent<Camera>();
         if (player) playerRb = player.GetComponent<Rigidbody>();
-        currentAnchor = chaseAnchor ? chaseAnchor : transform;
+
+        // Save the initial camera position and rotation as the chase view
+        chaseStartPos = transform.localPosition;
+        chaseStartRot = transform.localRotation;
+
         // Start in chase view
-        SetView(ViewMode.Chase, instant:true);
+        SetView(ViewMode.Chase, instant: true);
     }
 
     void LateUpdate()
@@ -48,17 +53,17 @@ public class CarCameraRig : MonoBehaviour
         Vector3 desiredPos = currentAnchor.position;
         Quaternion desiredRot = currentAnchor.rotation;
 
-        // Occlusion handling (prevents camera inside walls, chase most relevant)
-        if (avoidClip && mode == ViewMode.Chase && player)
-        {
-            Vector3 origin = player.position + Vector3.up * 1.0f;
-            Vector3 toCam = desiredPos - origin;
-            float dist = toCam.magnitude;
-            if (Physics.SphereCast(origin, sphereRadius, toCam.normalized, out var hit, dist, occlusionMask, QueryTriggerInteraction.Ignore))
-            {
-                desiredPos = hit.point - toCam.normalized * clipBuffer;
-            }
-        }
+        // Occlusion handling (optional, only for chase)
+        // if (avoidClip && mode == ViewMode.Chase && player)
+        // {
+        //     Vector3 origin = player.position + Vector3.up * 1.0f;
+        //     Vector3 toCam = desiredPos - origin;
+        //     float dist = toCam.magnitude;
+        //     if (Physics.SphereCast(origin, sphereRadius, toCam.normalized, out var hit, dist, occlusionMask, QueryTriggerInteraction.Ignore))
+        //     {
+        //         desiredPos = hit.point - toCam.normalized * clipBuffer;
+        //     }
+        // }
 
         // Smooth follow
         transform.position = Vector3.Lerp(transform.position, desiredPos, 1f - Mathf.Exp(-posLerp * Time.deltaTime));
@@ -74,16 +79,30 @@ public class CarCameraRig : MonoBehaviour
         cam.fieldOfView = Mathf.Lerp(cam.fieldOfView, targetFov, 1f - Mathf.Exp(-8f * Time.deltaTime));
     }
 
-    public void OnViewToggle(InputAction.CallbackContext ctx)
+    void Update()
     {
-        if (!ctx.performed) return;
-        SetView(mode == ViewMode.Cockpit ? ViewMode.Chase : ViewMode.Cockpit, instant:false);
+        // Press C to toggle between views
+        if (Input.GetKeyDown(KeyCode.C))
+        {
+            SetView(mode == ViewMode.Cockpit ? ViewMode.Chase : ViewMode.Cockpit, instant: false);
+        }
     }
 
     void SetView(ViewMode newMode, bool instant)
     {
         mode = newMode;
-        currentAnchor = (mode == ViewMode.Cockpit) ? cockpitAnchor : chaseAnchor;
+
+        if (mode == ViewMode.Cockpit)
+        {
+            currentAnchor = cockpitAnchor;
+        }
+        else
+        {
+            // Use the camera's starting local position & rotation for chase view
+            transform.localPosition = chaseStartPos;
+            transform.localRotation = chaseStartRot;
+            currentAnchor = transform;
+        }
 
         if (instant && currentAnchor)
         {
